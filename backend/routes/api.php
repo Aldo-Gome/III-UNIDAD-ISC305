@@ -18,16 +18,19 @@ return response()->json([
 
 Route::post('/login', [AuthController::class, 'login'])
 ->middleware('throttle:6,1');
+Route::middleware(['auth:sanctum', 'throttle:6,1'])
+->group(function () {
 
-Route::get('/personas', [PersonaController::class, 'index']);
-Route::get('/personas/{id}', [PersonaController::class, 'show'])
- ->whereNumber('id');
 
-Route::post('/personas', [PersonaController::class, 'store']);
+    Route::get('/personas', [PersonaController::class, 'index']);
+    Route::get('/personas/{id}', [PersonaController::class, 'show'])
+        ->whereNumber('id');
 
-Route::put('/personas/{id}', [PersonaController::class, 'update'])
- ->whereNumber('id');
+    Route::post('/personas', [PersonaController::class, 'store']);
 
-Route::delete('/personas/{id}', [PersonaController::class, 'destroy'])
- ->whereNumber('id');
- 
+    Route::put('/personas/{id}', [PersonaController::class, 'update'])
+        ->whereNumber('id');
+
+    Route::delete('/personas/{id}', [PersonaController::class, 'destroy'])
+        ->whereNumber('id');
+  });
